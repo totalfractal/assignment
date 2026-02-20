@@ -7,8 +7,10 @@ environment:
   sdk: ^3.10.7
 
 dependencies:
+  audioplayers: ^6.5.1
   flutter:
     sdk: flutter
+  vibration: ^2.0.1
 
 dev_dependencies:
   flutter_test:
@@ -17,3 +19,13 @@ dev_dependencies:
 
 flutter:
   uses-material-design: true
+
+  assets:
+    - assets/sounds/
+
+  fonts:
+    - family: Rubik
+      fonts:
+        - asset: assets/fonts/Rubik-VariableFont_wght.ttf
+        - asset: assets/fonts/Rubik-Italic-VariableFont_wght.ttf
+          style: italic
