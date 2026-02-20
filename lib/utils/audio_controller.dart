@@ -20,9 +20,21 @@ class AudioController {
   void _initializePlayers() {
     for (int i = 0; i < _maxParallelPlayers; i++) {
       final player = AudioPlayer();
-      player.setReleaseMode(ReleaseMode.stop);
+      player.setReleaseMode(ReleaseMode.release);
+      // Use gainTransientMayDuck for SFX so music ducks instead of stopping
+      player.setAudioContext(AudioContext(
+        android: AudioContextAndroid(
+          audioFocus: AndroidAudioFocus.gainTransientMayDuck,
+        ),
+      ));
       _parallelPlayers.add(player);
     }
+    // Music player uses permanent audio focus
+    _audioPlayer.setAudioContext(AudioContext(
+      android: AudioContextAndroid(
+        audioFocus: AndroidAudioFocus.gain,
+      ),
+    ));
   }
 
   /// Main audio player for single sounds
